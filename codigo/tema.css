@@ -1,0 +1,81 @@
+/* Tema de Voz de Tito (30 dic 2026). Se carga despues del estilo de cada pantalla y solo cambia la apariencia.
+   Para volver al aspecto anterior basta quitar la linea <link ... tema.css> de app.html y lab.html. */
+:root{--f:#0d0f13;--p:#16191f;--p2:#1d2129;--l:#272c35;--t:#f4f2ed;--s:#98a1ac;--a:#e8b84a;--r:#f0806e;--v:#7ed69a;--lado:214px;color-scheme:dark}
+html,body{background:var(--f)}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(232,184,74,.3)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a303a;border-radius:8px;border:2px solid var(--f)}::-webkit-scrollbar-track{background:transparent}
+main{max-width:880px;padding:34px 36px 150px}
+h1{font-size:24px;font-weight:650;letter-spacing:-.02em}
+h2{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--s);margin:40px 0 10px}
+h3{font-size:17px;font-weight:620;letter-spacing:-.01em}
+a{color:var(--a);text-underline-offset:3px}
+
+input,select,textarea,button{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:9px 13px;transition:border-color .15s,background .15s,box-shadow .15s,transform .06s}
+input:hover,select:hover,textarea:hover{border-color:#3a414d}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px rgba(232,184,74,.16)}
+input[type=checkbox]{padding:0;accent-color:var(--a);box-shadow:none}
+input::placeholder,textarea::placeholder{color:#6d7681}
+textarea{border-radius:14px;padding:14px 16px}
+#texto{font-size:17px;line-height:1.6;min-height:230px;padding:18px 20px}
+button{font-weight:560;background:var(--p2)}
+button:hover:not(:disabled){background:#252b35;border-color:#3a414d}
+button:active:not(:disabled){transform:scale(.98)}
+.pr{background:var(--a);border-color:var(--a);color:#15130c}
+.pr:hover:not(:disabled){background:#f2c964;border-color:#f2c964}
+.x,.ch,.x:hover:not(:disabled),.ch:hover:not(:disabled){background:none;border-color:transparent}
+.x:hover:not(:disabled),.ch:hover:not(:disabled){color:var(--t)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.s{color:var(--s)}.ojo{color:var(--r)}
+
+/* Secciones: fila de botones en ventanas angostas, barra lateral en ventanas anchas */
+.nav{display:inline-flex;gap:2px;padding:4px;background:var(--p);border:1px solid var(--l);border-radius:13px;margin-bottom:26px}
+.nav button{border:0;background:none;color:var(--s);padding:7px 14px;border-radius:9px}
+.nav button:hover:not(:disabled){background:var(--p2);color:var(--t)}
+.nav button[aria-current=true]{background:#2a303a;color:var(--t)}
+#n1{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4'/%3E%3C/svg%3E")}
+#n2{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.8 3.5 5.6'/%3E%3C/svg%3E")}
+#n3{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'/%3E%3C/svg%3E")}
+#grabar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E")}
+#nlab{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/%3E%3C/svg%3E")}
+#nfab{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5'/%3E%3C/svg%3E")}
+@media(min-width:860px){
+  body:has(nav.nav){padding-left:var(--lado)}
+  .nav{position:fixed;inset:0 auto 0 0;width:var(--lado);flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:3px;margin:0;padding:62px 12px 16px;border:0;border-right:1px solid var(--l);border-radius:0;background:#111318;z-index:5}
+  .nav::before{content:"Voz de Tito";font-size:17px;font-weight:650;letter-spacing:-.02em;color:var(--t);padding:0 10px 20px}
+  .nav button{display:flex;align-items:center;gap:11px;text-align:left;padding:9px 10px;font-size:14.5px}
+  .nav button::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .nav button[aria-current=true]{background:#232831}
+  .nav button[aria-current=true]::before{background:var(--a)}
+  header h1.marca{visibility:hidden}
+  #pie{left:var(--lado)}
+}
+
+/* Crear audio */
+.lin{padding:16px 0}.tomas button{border-radius:999px;padding:6px 13px}.tomas .si{border-color:var(--a);color:var(--a);background:rgba(232,184,74,.08)}
+#pie{background:rgba(20,23,29,.82);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-top:1px solid var(--l);padding:14px 36px}
+#barra{height:5px;background:var(--l)}details{border-top:1px solid var(--l)}summary{font-weight:580}
+.voz{padding:16px 0}
+
+/* Laboratorio */
+.res{gap:14px}.res div{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px 18px}.res b{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.pru{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:22px}
+.pt{margin-top:18px;padding-top:16px}.pn{font-size:14px;color:var(--s);font-weight:560}
+.op{background:var(--f);border:1px solid var(--l);border-radius:14px;padding:14px;gap:10px}
+.op b{width:40px;height:40px;border-radius:50%;background:var(--p2);display:grid;place-items:center;margin:0 auto;font-size:17px;font-weight:650}
+.op.el{border-color:var(--a);box-shadow:0 0 0 3px rgba(232,184,74,.14)}.op.el b{background:var(--a);color:#15130c}
+button.son{border-color:var(--a);color:var(--a);background:rgba(232,184,74,.08)}
+.ap{padding:14px 0}.ap .g{color:var(--v);font-weight:580}.au{padding:9px 0}
+#audios{border:1px solid var(--l);border-radius:14px;padding:2px 14px;background:var(--p)}.au:first-child{border-top:0}
+#msg{background:var(--f)}
+
+/* Fabrica */
+.fi{padding:14px 0}.fi:first-child{border-top:0}.av{background:rgba(240,128,110,.08);border-color:rgba(240,128,110,.5)}.ap>b{font-weight:580}
+
+select{-webkit-appearance:none;appearance:none;padding:9px 36px 9px 13px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a1ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px}
+input[type=file]::file-selector-button{font:inherit;font-weight:560;color:var(--t);background:var(--p2);border:1px solid var(--l);border-radius:8px;padding:5px 11px;margin-right:12px;cursor:pointer}
+
+/* Dentro del programa la barra de titulo va integrada: se deja espacio arriba para los botones de la ventana */
+.enapp main{padding-top:46px}
+@media(max-width:859px){.enapp main{padding-top:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

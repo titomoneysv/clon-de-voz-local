@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Laboratorio · Voz de Tito</title>
+<style>
+:root{--f:#14181d;--p:#1c2229;--l:#2e3640;--t:#f1efe9;--s:#aab2bb;--a:#e8b84a;--r:#e2705f;--v:#8fcf9c}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 28px 80px}h1{font-size:24px;margin:0 0 22px}h2{font-size:18px;margin:34px 0 6px}h3{font-size:16px;margin:0}
+input,button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:9px;padding:10px 12px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}.pr{background:var(--a);border-color:var(--a);color:#14181d}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}.s{color:var(--s)}.ojo{color:var(--r)}.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav{margin-bottom:22px}.nav button[aria-current=true]{border-color:var(--a);color:var(--a)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.res div{background:var(--p);border-radius:12px;padding:14px 16px}.res b{display:block;font-size:26px}
+.pru{border:1px solid var(--l);border-radius:12px;padding:18px;margin-top:14px}.pru p{margin:4px 0 0}
+.pt{border-top:1px solid var(--l);margin-top:16px;padding-top:14px}.pn{font-weight:600;margin-bottom:10px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.op{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:12px;display:grid;gap:8px;text-align:center}.op b{font-size:22px}.op.el{border-color:var(--a)}
+.op .et{font-size:14px;min-height:42px}.pt input{width:100%}.ch{background:none;border-color:transparent;color:var(--s);padding:4px 0;font-weight:400;text-decoration:underline}
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;border-top:1px solid var(--l);padding:12px 0}.ap .g{color:var(--v)}
+.au{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--l);align-items:center}.au input{width:20px;height:20px;padding:0}
+#audios{max-height:340px;overflow:auto;margin:10px 0}details{border-top:1px solid var(--l);padding:12px 0}summary{cursor:pointer;font-weight:600}
+#msg{min-height:24px;position:sticky;bottom:0;background:var(--f);padding:8px 0;margin:0}[hidden]{display:none!important}@media(max-width:620px){.res,.ap{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="/lab/tema.css"></head><body><main>
+<nav class="fila nav" aria-label="Secciones"><button id="n1">Crear audio</button><button id="n2">Voces</button><button id="n3">Guiones recibidos</button><button id="grabar">Grabar mi voz</button><button id="nlab" aria-current="true">Laboratorio</button><button id="nfab">Fábrica</button></nav>
+<h1>Laboratorio</h1>
+<div class="res" id="res"></div>
+<h2>Pruebas por votar</h2><p class="s">Escucha cada opción las veces que quieras y elige. El orden queda oculto hasta que votas ese punto.</p><div id="pend"></div>
+<h2>Aprendizajes</h2><p class="s">Lo que tus votos han decidido hasta hoy. Se actualiza solo.</p><div id="apr"></div>
+<h2>Nueva prueba con audios que ya tienes</h2><p class="s">Marca de dos a cinco audios. La aplicación los mezcla y les pone letra para que elijas sin saber cuál es cuál.</p>
+<p class="fila"><input id="nt" maxlength="80" aria-label="Nombre de la prueba" placeholder="Nombre de la prueba" style="flex:1;min-width:220px"><input id="np" maxlength="160" aria-label="Qué vas a escuchar" placeholder="Qué vas a comparar (opcional)" style="flex:2;min-width:220px"></p>
+<div id="audios"></div><p><button class="pr" id="crear">Crear prueba</button></p>
+<h2>Pruebas terminadas</h2><div id="hechas"></div>
+<p id="msg" role="status" aria-live="polite" class="ojo"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const E=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a){if(k=="clic")e.addEventListener("click",a[k]);else if(k=="text")e.textContent=a[k];else e.setAttribute(k,a[k])}e.append(...h);return e};
+let D=null,son=new Audio(),sonando=null;const notas={},corr={},marcados=new Set();
+son.onended=()=>{sonando=null;pintar()};son.onerror=()=>{if(sonando){sonando=null;aviso("No se pudo reproducir ese audio");pintar()}};
+function aviso(t){$("#msg").textContent=t||""}
+async function api(ruta,cuerpo){const r=await fetch(ruta,cuerpo?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||"No se pudo completar");return j}
+async function cargar(){try{D=await api("/lab/datos");pintar()}catch(e){aviso(e.message)}}
+function tocar(k){aviso("");if(sonando==k){son.pause();sonando=null}else{son.src="/lab/audio/"+k+"?t="+Date.now();son.play().catch(()=>{});sonando=k}pintar()}
+async function votar(p,i,l){const k=p+"/"+i;try{son.pause();sonando=null;await api("/lab/votar",{prueba:p,punto:i,letra:l,nota:notas[k]||"",cambiar:!!corr[k]});delete corr[k];delete notas[k];aviso("");await cargar()}catch(e){aviso(e.message)}}
+function punto(p,i,q){
+  const k=p.id+"/"+i,abierto=!q.voto||corr[k],f=E("div",{class:"pt"});
+  const nom=/^\d+$/.test(q.nombre)?(p.puntos.length>1?"Texto "+q.nombre:""):q.nombre.replace(/^\d+ /,m=>m.trim()+". ");
+  if(nom)f.append(E("div",{class:"pn",text:nom}));
+  const ops=E("div",{class:"ops"});
+  for(const o of q.letras){
+    const kk=k+"/"+o.letra,c=E("div",{class:"op"+(q.voto&&q.voto.letra==o.letra?" el":"")});c.append(E("b",{text:o.letra}));
+    c.append(o.hay?E("button",{class:sonando==kk?"son":"",text:sonando==kk?"Pausar":"Escuchar","aria-label":(sonando==kk?"Pausar ":"Escuchar ")+o.letra,clic:()=>tocar(kk)}):E("span",{class:"ojo",text:"Falta el audio"}));
+    if(q.voto)c.append(E("span",{class:"et s",text:q.revelado[o.letra]}));
+    if(abierto)c.append(E("button",{class:"pr",text:"Elegir "+o.letra,clic:()=>votar(p.id,i,o.letra)}));
+    ops.append(c)}
+  f.append(ops);
+  if(abierto){const n=E("input",{maxlength:"200","aria-label":"Nota opcional",placeholder:"Nota opcional: qué le falta o qué te gustó"});n.value=notas[k]||"";n.oninput=()=>notas[k]=n.value;f.append(n)}
+  if(q.voto){const t=`Elegiste ${q.voto.letra}: ${q.revelado[q.voto.letra]} · ${q.voto.cuando}`+(q.voto.origen?` · ${q.voto.origen}`:"")+(q.voto.nota?` · Nota: ${q.voto.nota}`:"");
+    f.append(E("p",{class:"s",text:t}));if(!corr[k])f.append(E("button",{class:"ch",text:"Corregir este voto",clic:()=>{corr[k]=1;pintar()}}))}
+  return f}
+function tarjeta(p){const c=E("div",{class:"pru"});c.append(E("h3",{text:p.titulo}));if(p.pregunta)c.append(E("p",{class:"s",text:p.pregunta}));
+  if(p.conclusion)c.append(E("p",{text:"Conclusión: "+p.conclusion}));p.puntos.forEach((q,i)=>c.append(punto(p,i,q)));return c}
+function pintar(){if(!D)return;
+  const pen=D.pruebas.filter(p=>p.pendientes),he=D.pruebas.filter(p=>!p.pendientes),falta=pen.reduce((a,p)=>a+p.pendientes,0);
+  $("#res").replaceChildren(...[[falta,"Puntos por votar"],[D.votos,"Votos guardados"],[he.length,"Pruebas terminadas"]].map(([n,t])=>E("div",{},E("b",{text:String(n)}),E("span",{class:"s",text:t}))));
+  $("#pend").replaceChildren(...(pen.length?pen.map(tarjeta):[E("p",{class:"s",text:"No hay nada pendiente. Crea una prueba nueva abajo."})]));
+  $("#apr").replaceChildren(...(D.aprendizajes.length?D.aprendizajes.map(a=>{const d=E("div",{class:"ap"});
+    d.append(E("div",{},E("b",{text:a.titulo}),E("div",{class:"s",text:a.cuenta.map(x=>`${x.etiqueta}: ${x.votos}`).join(" · ")||"Sin audios para votar"})),
+      E("div",{},E("div",{class:a.veredicto.startsWith("Gana")?"g":"s",text:a.veredicto}),E("div",{text:a.conclusion}),...a.notas.map(n=>E("div",{class:"s",text:"Nota: "+n}))));return d}):[E("p",{class:"s",text:"Todavía no hay votos."})]));
+  $("#audios").replaceChildren(...D.audios.map(x=>{const b=E("input",{type:"checkbox","aria-label":x.nombre});b.checked=marcados.has(x.ruta);b.onchange=()=>{b.checked?marcados.add(x.ruta):marcados.delete(x.ruta)};
+    return E("label",{class:"au"},b,E("span",{text:x.nombre+" ("+x.tipo+")"}),E("span",{class:"s",text:x.lugar+" · "+x.cuando}))}));
+  $("#hechas").replaceChildren(...(he.length?he.map(p=>{const d=E("details",{});if(abiertos.has(p.id))d.open=true;d.ontoggle=()=>{d.open?abiertos.add(p.id):abiertos.delete(p.id)};d.append(E("summary",{text:p.titulo+" · "+p.fecha}),tarjeta(p));return d}):[E("p",{class:"s",text:"Ninguna todavía."})]))}
+const abiertos=new Set();
+for(const [i,u] of [["n1","/"],["n2","/#voces"],["n3","/#guiones"],["grabar","/grabar"],["nfab","/fab"]])document.getElementById(i).onclick=()=>location.href=u;
+$("#crear").onclick=async()=>{try{aviso("");await api("/lab/nueva",{titulo:$("#nt").value,pregunta:$("#np").value,archivos:[...marcados]});marcados.clear();$("#nt").value="";$("#np").value="";await cargar();$("#pend").scrollIntoView({behavior:"smooth"})}catch(e){aviso(e.message)}};
+cargar();
+</script></body></html>

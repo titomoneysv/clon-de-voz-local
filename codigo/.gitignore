@@ -1,0 +1,32 @@
+# Solo codigo y configuracion. Las grabaciones, los modelos y los audios no entran al historial.
+.venv/
+modelos/
+referencia/
+salidas/
+voces/
+registros/voces/
+lab/audios/
+construir/
+__pycache__/
+.DS_Store
+*.wav
+*.mp3
+*.m4a
+*.npz
+*.npy
+*.bin
+*.safetensors
+*.pt
+*.zip
+*.tar
+*.tar.gz
+*.log
+pruebas/*/cache/
+pruebas/*/crudo/
+pruebas/*/tomas/
+# estado que cambia a cada rato
+registros/cola.json
+registros/trabajo.json
+registros/salud.json
+registros/_*
+nube/

@@ -1,0 +1,346 @@
+[
+ {
+  "id": "r1",
+  "tipo": "gesto",
+  "para": "risita",
+  "titulo": "Risita corta",
+  "bloque": "Risas",
+  "tono": "Risita corta",
+  "texto": "Ríete bajito, como cuando algo te da gracia pero te aguantas. Hazlo cinco veces, distintas, con dos segundos de silencio entre cada una. No digas palabras."
+ },
+ {
+  "id": "r2",
+  "tipo": "gesto",
+  "para": "carcajada",
+  "titulo": "Carcajada",
+  "bloque": "Risas",
+  "tono": "Carcajada",
+  "texto": "Ríete con ganas, como si te contaran el mejor chiste del año. Cuatro carcajadas distintas, con dos segundos de silencio entre cada una. No digas palabras."
+ },
+ {
+  "id": "r3",
+  "tipo": "gesto",
+  "para": "ironia",
+  "titulo": "Ja, irónico",
+  "bloque": "Risas",
+  "tono": "Ja, irónico",
+  "texto": "Un “ja” seco, de incredulidad, como diciendo “sí, claro”. Cinco veces, distintas, con dos segundos de silencio entre cada una."
+ },
+ {
+  "id": "r4",
+  "tipo": "gesto",
+  "para": "suspiro",
+  "titulo": "Suspiro",
+  "bloque": "Risas",
+  "tono": "Suspiro",
+  "texto": "Suspira como cuando te llega otra factura. Cinco suspiros distintos, con dos segundos de silencio entre cada uno."
+ },
+ {
+  "id": "e1",
+  "tipo": "emocion",
+  "para": "riendo",
+  "titulo": "Hablando mientras te ríes, sin poder aguantarte",
+  "bloque": "Emociones",
+  "tono": "Exagera: hablando mientras te ríes, sin poder aguantarte",
+  "texto": "¡No, no, no! ¡Es que no me lo vas a creer! ¡El hombre le prestó dinero al cuñado, y encima le firmó de fiador! ¡Ay, no, qué barbaridad!"
+ },
+ {
+  "id": "e2",
+  "tipo": "emocion",
+  "para": "burla",
+  "titulo": "Burlándote, exagerado y sarcástico",
+  "bloque": "Emociones",
+  "tono": "Exagera: burlándote, exagerado y sarcástico",
+  "texto": "¡Claro que sí, licenciado! ¡Usted no necesita contador, usted lo lleva todo en la cabeza! ¡Y mire qué bien le va, debiéndole a medio pueblo!"
+ },
+ {
+  "id": "e3",
+  "tipo": "emocion",
+  "para": "sorpresa",
+  "titulo": "Sorprendido de verdad, casi gritando",
+  "bloque": "Emociones",
+  "tono": "Exagera: sorprendido de verdad, casi gritando",
+  "texto": "¿Cómo? ¿Cuánto dijiste? ¡No puede ser! ¿Todo eso por una sola firma? ¡Me estás vacilando! ¡Repetímelo despacio!"
+ },
+ {
+  "id": "e4",
+  "tipo": "emocion",
+  "para": "enojo",
+  "titulo": "Enojado, reclamando",
+  "bloque": "Emociones",
+  "tono": "Exagera: enojado, reclamando",
+  "texto": "¡Ya estuvo bueno! ¡Tres veces te lo dije! ¡El dinero de la caja no se toca! ¡No es tuyo, no es mío, es del negocio! ¿Tan difícil es?"
+ },
+ {
+  "id": "e5",
+  "tipo": "emocion",
+  "para": "chisme",
+  "titulo": "En voz baja, contando un chisme jugoso",
+  "bloque": "Emociones",
+  "tono": "Exagera: en voz baja, contando un chisme jugoso",
+  "texto": "Vení, acercate, que esto no te lo dije yo. El de la esquina, el que anda en carro nuevo... debe hasta las llantas. Pero shh, no digas nada."
+ },
+ {
+  "id": "e6",
+  "tipo": "emocion",
+  "para": "cansado",
+  "titulo": "Agotado, resignado",
+  "bloque": "Emociones",
+  "tono": "Exagera: agotado, resignado",
+  "texto": "Ay, no... otra vez lunes. Otra vez los mismos pendientes, las mismas llamadas, el mismo recibo. Y uno aquí, haciéndose el fuerte, con el café ya frío."
+ },
+ {
+  "id": "h1",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "¿Cuál fue el peor negocio en el que te metiste? Cuéntalo como si estuvieras con amigos."
+ },
+ {
+  "id": "h2",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "¿Qué trámite te ha hecho perder más la paciencia? Desahógate."
+ },
+ {
+  "id": "h3",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "Cuenta algo que te haya dado mucha risa trabajando."
+ },
+ {
+  "id": "h4",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "¿Qué le dirías a tu yo de veinte años sobre el dinero?"
+ },
+ {
+  "id": "h5",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "Describe al peor jefe o cliente que has conocido, sin decir su nombre."
+ },
+ {
+  "id": "h6",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "¿Qué se siente cuando por fin te pagan algo que ya dabas por perdido?"
+ },
+ {
+  "id": "h7",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "Explica qué es el flujo de caja como si se lo contaras a tu mamá."
+ },
+ {
+  "id": "m1",
+  "tipo": "emocion",
+  "para": "energia",
+  "titulo": "Con energía",
+  "bloque": "Emociones",
+  "tono": "De pie y sonriendo, como arrancando una reunión. Que se oiga el ánimo.",
+  "texto": "¡Vamos, que hoy sí! Levantate, ponete las pilas y arrancá. ¡Lo que empezás hoy, mañana te paga!"
+ },
+ {
+  "id": "m2",
+  "tipo": "emocion",
+  "para": "motivando",
+  "titulo": "Motivando",
+  "bloque": "Emociones",
+  "tono": "Con convicción, subiendo de menos a más.",
+  "texto": "Mirá, yo sé que cuesta. ¡Pero vos podés! Un paso hoy, otro mañana, y cuando sintás, ya llegaste. ¡No aflojés!"
+ },
+ {
+  "id": "m3",
+  "tipo": "emocion",
+  "para": "platicando",
+  "titulo": "Platicando",
+  "bloque": "Emociones",
+  "tono": "Suelto y con gracia, como a un amigo en la mesa.",
+  "texto": "Fijate que ayer me puse a sacar cuentas. ¿Y sabés qué? ¡La plata se me iba en puras tonteras! Me tuve que reír."
+ },
+ {
+  "id": "m4",
+  "tipo": "emocion",
+  "para": "explicando",
+  "titulo": "Explicando",
+  "bloque": "Emociones",
+  "tono": "Claro y con ganas, moviendo las manos.",
+  "texto": "Ojo con esto, que es bien sencillo. Vender mucho no es ganar mucho. ¡Lo que te queda al final, eso es lo tuyo!"
+ },
+ {
+  "id": "m5",
+  "tipo": "emocion",
+  "para": "pregunta",
+  "titulo": "Preguntando",
+  "bloque": "Emociones",
+  "tono": "Intrigado, haciendo pausa después de cada pregunta.",
+  "texto": "¿Y vos sabés cuánto te cuesta de verdad? ¿En serio lo sumaste todo? Pensalo bien. ¿Y tu tiempo, quién te lo paga?"
+ },
+ {
+  "id": "s1",
+  "tipo": "emocion",
+  "para": "serio",
+  "titulo": "Serio",
+  "bloque": "Emociones",
+  "tono": "Serio y seguro, como explicándole a un cliente.",
+  "texto": "Antes de firmar cualquier contrato, revisemos tres cosas: quién paga, cuándo paga y qué pasa si no paga. Si una de las tres no está clara, no se firma."
+ },
+ {
+  "id": "s2",
+  "tipo": "emocion",
+  "para": "queja",
+  "titulo": "Quejándote",
+  "bloque": "Emociones",
+  "tono": "Quejándote con gracia, sin enojarte de verdad.",
+  "texto": "Fui a la oficina y me mandaron a la ventanilla cinco. En la cinco me dijeron que era en la dos. En la dos, que volviera mañana. ¡Siempre es lo mismo!"
+ },
+ {
+  "id": "s3",
+  "tipo": "emocion",
+  "para": "desahogo",
+  "titulo": "Desahogándote",
+  "bloque": "Emociones",
+  "tono": "Soltando lo que traes, de menos a más.",
+  "texto": "Es que ya no puedo con esto. Uno hace todo bien, cumple, madruga, y al final nadie lo ve. Perdón, necesitaba decirlo."
+ },
+ {
+  "id": "h8",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "Cuenta una vez que te hicieron enojar de verdad, y cómo terminó."
+ },
+ {
+  "id": "h9",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "¿Qué consejo te dieron tus papás, no lo escuchaste y tenían razón?"
+ },
+ {
+  "id": "h10",
+  "tipo": "historia",
+  "bloque": "Historias",
+  "tono": "Habla libre unos dos minutos, sin leer. Si te equivocas, sigue.",
+  "texto": "Convence a alguien de que no renuncie a su sueño, con toda tu energía."
+ },
+ {
+  "id": "a1",
+  "bloque": "Esencial",
+  "tono": "Natural, como si le contaras algo a un amigo",
+  "texto": "Hola, soy [tu nombre] y esta es mi voz. La estoy grabando yo mismo, en mi propia computadora, para crear una copia que use únicamente yo. Voy a hablar tranquilo, sin correr, como hablo todos los días.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "a2",
+  "bloque": "Esencial",
+  "tono": "Contando un chisme, con humor y sarcasmo",
+  "texto": "Mirá, yo conozco a un señor que abrió un negocio porque no quería tener jefe. ¿Y sabés qué pasó? Ahora tiene quince jefes, y todos le escriben por WhatsApp a las once de la noche. ¡Qué maravilla la libertad!",
+  "tipo": "lectura"
+ },
+ {
+  "id": "a3",
+  "bloque": "Esencial",
+  "tono": "Serio y seguro, explicándole a un cliente",
+  "texto": "Antes de firmar cualquier contrato, revisemos tres cosas: quién paga, cuándo paga y qué pasa si no paga. Parece sencillo, pero ahí es donde se pierden los negocios buenos.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "a4",
+  "bloque": "Esencial",
+  "tono": "Con energía, animando a la gente",
+  "texto": "¡Vamos, que sí se puede! Hoy no salió como querías, está bien. Mañana te levantás, te tomás el café, y volvés a intentarlo con más experiencia y menos miedo.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b1",
+  "bloque": "Entrenamiento",
+  "tono": "Natural",
+  "texto": "El dinero que entra a la caja del negocio no es tuyo todavía. Primero es del proveedor, después es de la planilla, luego es de los impuestos, y si algo queda, ahí recién empieza lo tuyo.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b2",
+  "bloque": "Entrenamiento",
+  "tono": "Preguntando, con curiosidad",
+  "texto": "¿Cuánto te costó realmente ese producto? ¿Le sumaste el transporte, la gasolina y tu tiempo? ¿O solo lo que decía la factura?",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b3",
+  "bloque": "Entrenamiento",
+  "tono": "Explicando con calma",
+  "texto": "Séneca decía que no es pobre el que tiene poco, sino el que siempre quiere más. Y eso, hace dos mil años, sin haber visto nunca una tarjeta de crédito.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b4",
+  "bloque": "Entrenamiento",
+  "tono": "Natural, leyendo cifras",
+  "texto": "Son mil doscientos cincuenta lempiras, más el quince por ciento de impuesto. Si pagás antes del treinta y uno de enero, te queda en novecientos ochenta y siete.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b5",
+  "bloque": "Entrenamiento",
+  "tono": "Quejándote, con gracia",
+  "texto": "Fui a la oficina, me mandaron a la ventanilla cinco. En la cinco me dijeron que era en la tres. Y en la tres, por supuesto, estaban en la hora del almuerzo.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b6",
+  "bloque": "Entrenamiento",
+  "tono": "Natural",
+  "texto": "El ferrocarril corría rápido por la carretera mientras la lluvia caía sobre los techos de zinc. Un niño pequeño jugaba con un güiro, y su abuela le gritaba desde la ventana.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b7",
+  "bloque": "Entrenamiento",
+  "tono": "En voz más baja, como un secreto",
+  "texto": "Te voy a decir algo que casi nadie cuenta: hay noches en que uno no duerme pensando en cómo va a pagar. Y al día siguiente, igual, abre la puerta con una sonrisa.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b8",
+  "bloque": "Entrenamiento",
+  "tono": "Entusiasmado",
+  "texto": "¡No puede ser! ¿De verdad lo vendiste en ese precio? ¡Excelente! Esa llamada valió más que toda la semana de publicidad.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b9",
+  "bloque": "Entrenamiento",
+  "tono": "Explicando tecnología",
+  "texto": "La inteligencia artificial no te va a quitar el negocio. Te lo va a quitar el vecino que aprendió a usarla mientras vos seguías diciendo que eso era para jóvenes.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b10",
+  "bloque": "Entrenamiento",
+  "tono": "Reflexivo, con pausas",
+  "texto": "Todo está conectado. La forma en que cuidás tu casa, tu cuerpo y tu cuaderno de gastos, tarde o temprano, aparece en la forma en que cuidás tu empresa.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b11",
+  "bloque": "Entrenamiento",
+  "tono": "Natural",
+  "texto": "Llegaron cinco cajas, ocho llaves, un generador y una bolsa de cemento. Faltan los zapatos de seguridad, el extintor y el chaleco amarillo del ingeniero.",
+  "tipo": "lectura"
+ },
+ {
+  "id": "b12",
+  "bloque": "Entrenamiento",
+  "tono": "Cierre de video",
+  "texto": "Soy [tu canal]. ¿A vos también te pasó? Contámelo en los comentarios. Y sígueme si quieres ver más contenido como este.",
+  "tipo": "lectura"
+ }
+]

@@ -1,0 +1,5 @@
+#!/bin/zsh
+cd "$(dirname "$0")"
+export HF_HUB_OFFLINE=1
+if [ "$1" = actuar ]; then shift; exec .venv/bin/python actuar.py "$@"; fi
+exec .venv/bin/python voz.py "$@"

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Fábrica · Voz de Tito</title>
+<style>
+:root{--f:#14181d;--p:#1c2229;--l:#2e3640;--t:#f1efe9;--s:#aab2bb;--a:#e8b84a;--r:#e2705f;--v:#8fcf9c}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 28px 80px}h1{font-size:24px;margin:0 0 22px}h2{font-size:18px;margin:34px 0 6px}
+button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}.s{color:var(--s)}.ojo{color:var(--r)}.fila{display:flex;gap:14px;flex-wrap:wrap;align-items:center}a{color:var(--a)}
+.nav{margin-bottom:22px}.nav button[aria-current=true]{border-color:var(--a);color:var(--a)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.res div{background:var(--p);border-radius:12px;padding:14px 16px}.res b{display:block;font-size:26px}
+.fi{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:13px 0;border-top:1px solid var(--l)}.fi b{display:block;overflow-wrap:anywhere}.fi>div{min-width:0}
+.ap{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;border-top:1px solid var(--l);padding:12px 0}
+.av{border:1px solid var(--r);border-radius:12px;padding:12px 16px;margin:0 0 14px;color:var(--r)}.x{background:none;border-color:transparent;color:var(--s)}
+pre{white-space:pre-wrap;background:var(--p);border:1px solid var(--l);border-radius:10px;padding:12px 14px;margin:10px 0 0;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto}.fi details{grid-column:1/-1;border:0;padding:0}.fi summary{color:var(--s);font-weight:400}
+#msg{min-height:24px;position:sticky;bottom:0;background:var(--f);padding:8px 0;margin:0}[hidden]{display:none!important}
+@media(max-width:620px){.res,.ap{grid-template-columns:1fr}.fi{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="/lab/tema.css"></head><body><main>
+<nav class="fila nav" aria-label="Secciones"><button id="n1">Crear audio</button><button id="n2">Voces</button><button id="n3">Guiones recibidos</button><button id="grabar">Grabar mi voz</button><button id="nlab">Laboratorio</button><button id="nfab" aria-current="true">Fábrica</button></nav>
+<h1>Fábrica de audios</h1>
+<div id="avisos"></div>
+<div class="res" id="res"></div>
+<h2>En proceso y en cola</h2><p class="s">Si generas un audio mientras otro está en proceso, espera aquí su turno y empieza solo. Puedes dejar varios y volver más tarde; si la Mac se reinicia, la cola continúa donde quedó.</p><div id="cola"></div>
+<h2>Biblioteca</h2><p class="s">Cada audio que guardas queda con número, fecha y tema. Si lo nombras “Serie - Tema”, va a la carpeta de esa serie; si no, a General.</p><p><button id="carpeta">Abrir la carpeta</button></p><div id="bib"></div>
+<h2>Instrucciones para tu IA</h2><p class="s" id="idonde"></p><div id="ins"></div>
+<h2>Medidores</h2><p class="s">Sirven para saber si el sistema mejora o empeora. Se llenan solos.</p><div id="med"></div>
+<h2>Cuidado del programa</h2><div id="salud"></div><p class="fila"><button id="resp">Hacer la copia ahora</button><a href="/fab/manual">Abrir el manual</a></p>
+<p id="msg" role="status" aria-live="polite" class="ojo"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const E=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a){if(k=="clic")e.addEventListener("click",a[k]);else if(k=="text")e.textContent=a[k];else e.setAttribute(k,a[k])}e.append(...h);return e};
+let D=null,son=new Audio(),sonando=null;
+son.onended=()=>{sonando=null;pintar()};son.onerror=()=>{if(sonando!==null){sonando=null;aviso("No se pudo reproducir ese audio");pintar()}};
+function aviso(t){$("#msg").textContent=t||""}
+async function api(ruta,cuerpo){const r=await fetch(ruta,cuerpo?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||"No se pudo completar");return j}
+const hora=t=>t?new Date(t*1000).toLocaleString("es",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+const dur=s=>s?(s<60?Math.round(s)+" s":Math.floor(s/60)+" min "+String(Math.round(s%60)).padStart(2,"0")+" s"):"";
+const esProyecto=i=>/^\d{8}-\d{6}$/.test(i||"");
+function fila(titulo,detalle,...bs){const d=E("div",{class:"fi"});d.append(E("div",{},E("b",{text:titulo}),E("div",{class:"s",text:detalle})),...bs);return d}
+const par=([a,b])=>{const d=E("div",{class:"ap"});d.append(E("b",{text:a}),E("div",{text:b}));return d};
+const abrir=i=>E("button",{text:"Abrir",clic:()=>location.href="/#p="+i});
+async function cargar(){try{D=await api("/fab/datos");pintar()}catch(e){aviso("No pude leer el estado: "+e.message)}}
+function tocar(n){aviso("");if(sonando===n){son.pause();sonando=null}else{son.src="/fab/audio/"+n+"?t="+Date.now();son.play().catch(()=>{});sonando=n}pintar()}
+async function hacer(ruta,cuerpo,bien){try{aviso("");const j=await api(ruta,cuerpo);await cargar();if(bien)aviso(bien(j))}catch(e){aviso(e.message)}}
+function pintar(){if(!D)return;const m=D.medidores,F={cargando:"preparando la voz",generando:"generando",revisando:"revisando que diga el texto exacto"};
+  $("#avisos").replaceChildren(...D.avisos.map(t=>E("p",{class:"av",text:t})));
+  $("#res").replaceChildren(...[[D.biblioteca.length,"Audios en la biblioteca"],[D.espera.length+(D.ahora?1:0),"En proceso y en cola"],[D.libre==null?"…":Math.round(D.libre),"GB libres en la Mac"]].map(([n,t])=>E("div",{},E("b",{text:String(n)}),E("span",{class:"s",text:t}))));
+  const c=[];
+  if(D.ahora){const a=D.ahora;c.push(fila(a.titulo,"En proceso: "+(F[a.fase]||"empezando")+(a.fase=="generando"&&a.total?`, toma ${(a.hechas||0)+1} de ${a.total}`:""),...(esProyecto(a.id)?[abrir(a.id)]:[])))}
+  D.espera.forEach((x,i)=>c.push(fila(x.titulo,`Puesto ${i+1} en la cola`+(x.intentos?`. Se cortó y vuelve a intentarlo (intento ${x.intentos+1} de 3)`:""),abrir(x.id),E("button",{class:"x",text:"Quitar de la cola",clic:()=>hacer("/fab/quitar",{id:x.id})}))));
+  D.recientes.forEach(x=>c.push(fila(x.titulo,({listo:"Listo",error:"No se pudo: "+(x.error||""),detenido:"Lo detuviste"}[x.estado]||x.estado)+(x.fin?" · "+hora(x.fin):""),abrir(x.id))));
+  $("#cola").replaceChildren(...(c.length?c:[E("p",{class:"s",text:"No hay nada en proceso ni en espera."})]));
+  $("#bib").replaceChildren(...(D.biblioteca.length?D.biblioteca.map(x=>fila(String(x.numero).padStart(3,"0")+" · "+x.tema+(x.version>1?" (versión "+x.version+")":""),[x.fecha,x.serie,dur(x.duracion),"desde "+x.origen].filter(Boolean).join(" · "),
+    ...(x.hay?[E("button",{class:sonando===x.numero?"son":"",text:sonando===x.numero?"Pausar":"Escuchar",clic:()=>tocar(x.numero)}),E("button",{text:"Mostrar en Finder",clic:()=>hacer("/fab/mostrar",{numero:x.numero})})]:[E("span",{class:"ojo",text:"Ya no está en la carpeta"})]))):[E("p",{class:"s",text:"Todavía no has guardado audios aquí. Al presionar Guardar en Música quedan numerados en esta lista."})]));
+  $("#med").replaceChildren(...[["Velocidad",m.velocidad?`${m.velocidad} segundos de proceso por cada segundo de audio (mediana de ${m.muestras} ${m.muestras==1?"generación completa":"generaciones completas"}). Meta: 15 o menos.`:"Sin datos todavía. Se mide sola con el primer audio que se genere completo."],
+    ["Esta semana",`${m.trabajos} ${m.trabajos==1?"generación":"generaciones"}, ${m.minutos} minutos de audio y ${m.sin_terminar} sin terminar.`],
+    ["Servicio",`${m.arranques} ${m.arranques==1?"arranque":"arranques"} en 7 días y ${m.sin_servicio} horas sin servicio. Cuenta también la Mac apagada o dormida.`],
+    ["Preferencia a ciegas",D.votos_pendientes==null?"Sin dato.":D.votos_pendientes?`${D.votos_pendientes} puntos por votar en el Laboratorio.`:"Sin votos pendientes en el Laboratorio."]].map(par));
+  const SINDRIVE="Queda dentro de la carpeta del programa (nube) porque no hay una carpeta de Drive conectada; ahí no te protege si se daña la Mac.";
+  $("#salud").replaceChildren(...[["Espacio libre",D.libre==null?"Se revisa en el primer minuto.":`${D.libre} GB. Avisa por debajo de 15 y detiene la cola por debajo de 8.`],
+    ["Copia del código",D.respaldo?`Última: ${D.respaldo}. ${D.respaldo_local?SINDRIVE:"Queda en tu Drive, carpeta Voz de Tito respaldo, Código diario."} Se hace sola una vez al día y no incluye audios ni grabaciones.`:"Todavía no se ha hecho la primera."],
+    ["Copia de las grabaciones",D.grabaciones?`Última: ${D.grabaciones}. ${D.respaldo_local?SINDRIVE:"Queda en tu Drive privado, carpeta Voz de Tito respaldo."} Se repite sola cuando grabas algo nuevo.`:"Todavía no se ha hecho. Se hace sola cuando no hay un audio en proceso."],
+    ["Encendida desde",hora(D.encendida)]].map(par))}
+for(const [i,u] of [["n1","/"],["n2","/#voces"],["n3","/#guiones"],["grabar","/grabar"],["nlab","/lab"]])document.getElementById(i).onclick=()=>location.href=u;
+$("#carpeta").onclick=()=>hacer("/fab/carpeta",{});
+$("#resp").onclick=()=>hacer("/fab/respaldar",{},j=>"Copia hecha: "+j.archivo);
+async function copiar(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity=0;document.body.append(a);a.select();document.execCommand("copy");a.remove()}const v=b.textContent;b.textContent="Copiado";setTimeout(()=>b.textContent=v,1800)}
+async function instr(){try{const j=await api("/fab/instrucciones");$("#idonde").textContent=j.donde;$("#ins").replaceChildren(...j.lista.map(x=>{const b=x.texto?E("button",{class:"pr",text:"Copiar","aria-label":"Copiar "+x.titulo,clic:()=>copiar(x.texto,b)}):E("span",{});const d=fila(x.titulo,x.nota,b);if(x.texto)d.append(E("details",{},E("summary",{text:"Ver el texto"}),E("pre",{text:x.texto})));return d}))}catch(e){aviso("No pude leer las instrucciones: "+e.message)}}
+instr();cargar();setInterval(()=>{if(!document.hidden)cargar()},5000);
+</script></body></html>

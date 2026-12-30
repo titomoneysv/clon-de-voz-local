@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Servicio de Voz de Tito: enciende app.py al iniciar sesion y la vuelve a encender si se cae.
+     servicio/instalar.sh cambia __BASE__ por la carpeta del programa y lo copia a ~/Library/LaunchAgents. -->
+<plist version="1.0"><dict>
+<key>Label</key><string>com.tito.vozdetito.servidor</string>
+<key>ProgramArguments</key><array><string>__BASE__/.venv/bin/python</string><string>__BASE__/app.py</string></array>
+<key>WorkingDirectory</key><string>__BASE__</string>
+<key>RunAtLoad</key><true/>
+<key>KeepAlive</key><true/>
+<key>ThrottleInterval</key><integer>15</integer>
+<key>AbandonProcessGroup</key><true/>
+<key>ProcessType</key><string>Interactive</string>
+<key>EnvironmentVariables</key><dict>
+<key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+<key>LANG</key><string>es_ES.UTF-8</string>
+<key>PYTHONUNBUFFERED</key><string>1</string>
+</dict>
+<key>StandardOutPath</key><string>__BASE__/registros/app.log</string>
+<key>StandardErrorPath</key><string>__BASE__/registros/app.log</string>
+</dict></plist>
